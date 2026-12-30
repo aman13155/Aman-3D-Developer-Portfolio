@@ -1,0 +1,40 @@
+main{background:#100c22;touch-action:none;cursor:grab;perspective-origin:50% 50%}
+main:active{cursor:grabbing}
+.scene{width:0;height:0;left:50%;top:50%;translate:none;transform-style:preserve-3d;background:none;transition:none;will-change:transform}
+.scene:before{display:none}
+.object,.face{position:absolute;transform-style:preserve-3d;pointer-events:none}
+.face{backface-visibility:hidden;overflow:hidden;outline:1px solid transparent}
+.wire .face{background:transparent!important;box-shadow:none!important;color:#ffe4ce!important;outline:1px solid #ffdfc18a}
+.wire .face>*{opacity:0}
+.wire .face.light{opacity:0}
+header,footer,#home{position:fixed;z-index:4;cursor:auto}
+header{top:24px}footer{bottom:24px;top:auto}
+main:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 49%,#09041a40 85%,#080416a1),linear-gradient(#09041966,transparent 17%,transparent 85%,#09041970)}
+.spot{position:fixed;z-index:3;transition:opacity .25s;display:flex!important;white-space:nowrap;font-size:13px;background:#201834bf}
+.spot:hover{background:#ffdbb9}
+body:not(.ready) .spot,.visiting .spot,.visiting footer,body:not(.ready) footer{visibility:hidden}
+#home{left:4%;bottom:4%;border-radius:30px;background:#231c36e6;padding:12px 22px;border:1px solid #ffffff70;cursor:pointer}
+dialog::backdrop{background:#10082826;backdrop-filter:none}
+dialog{background:#251d3af5;border:1px solid #fff5;max-height:77dvh}
+dialog[data-id="2"]{background:linear-gradient(130deg,#ddeaff,#fce2fa);color:#28203e;border:8px solid #f1a585;border-radius:32px;box-shadow:0 0 0 5px #ab625b,0 15px 60px #17072480}
+dialog[data-id="2"] p,dialog[data-id="2"] a{color:#352550}
+dialog[data-id="2"] button{color:white}
+dialog[data-id="2"] section:not([hidden]){animation:slide .4s ease}
+@keyframes slide{from{opacity:.4;transform:translateX(20px) rotateY(12deg)}}
+dialog[data-id="1"]{background:#ffedcf;color:#552930;border-radius:7px;transform:rotate(-.6deg)}
+dialog[data-id="1"] p,dialog[data-id="1"] .note{color:#62393f}
+dialog[data-id="1"] .close{color:white}
+nav{background:#130e24cd}footer span{background:#10082588;padding:7px 15px;border-radius:25px}
+@media(max-width:650px){.spot{font-size:12px;padding:7px 10px;gap:7px}.spot:before{width:7px;height:7px}footer{bottom:24px}footer span{margin:0;font-size:13px}nav{width:100%}header{top:24px}.title small{font-size:12px}dialog{padding:22px}h1{font-size:26px}}
+@media(max-height:550px){.spot{display:none!important}header{top:10px}footer{bottom:8px}}
+@media(max-aspect-ratio:9/10){
+main:after{background:linear-gradient(#100b24 0%,#100b2460 23%,transparent 40%,transparent 56%,#100b24cc 80%,#100b24 91%)}
+}
+@media(max-width:360px){.spot{font-size:11px;padding:6px 8px}.title{gap:7px}}
+.deck{height:clamp(100px,22vh,200px);perspective:650px;position:relative;transform-style:preserve-3d}
+.deck button{position:absolute;width:60%;height:94%;left:20%;top:3%;background:#181533;padding:4px;border-radius:13px;box-shadow:0 9px 20px #24123340;transition:transform .46s,opacity .3s;overflow:hidden}
+.deck button[aria-pressed=false]{opacity:.66}
+.deck img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.deck span{display:block;font:bold 52px Georgia;color:#ffd6b1}
+#projects img{display:none}
+@media(prefers-reduced-motion:reduce){.deck button{transition:none}}
